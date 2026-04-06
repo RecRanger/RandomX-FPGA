@@ -35,3 +35,16 @@ https://github.com/MainSilent/py-RandomX
 ### Credit:
 
 Blake2: https://github.com/christian-krieg/blake2
+
+## Run with Docker
+
+```bash
+# Build the image (no source code baked into the image).
+docker build -t randomx-fpga .
+
+# Run with your local repo mounted. Spawns a fish shell in the `tests/` directory.
+docker run -it -u $(id -u):$(id -g) -v $(pwd):/RandomX-FPGA randomx-fpga
+
+# Inside the container, run `make` to build and run the tests.
+make
+```
