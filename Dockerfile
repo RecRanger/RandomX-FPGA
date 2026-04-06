@@ -6,9 +6,10 @@
 #
 # Inside the container, run `make` to build and run the tests.
 
-# Important: Must use the gcc or mcode backend. LLVM crashes during the execution phase.
-# FROM ghdl/ghdl:7.0.0-dev-gcc-ubuntu-24.04
-FROM ghdl/ghdl:7.0.0-dev-mcode-ubuntu-24.04
+# Important: Must use the gcc backend.
+# LLVM crashes during the execution phase.
+# Mcode complains of invalid signal uses.
+FROM ghdl/ghdl:7.0.0-dev-gcc-ubuntu-24.04
 
 ENV DEBIAN_FRONTEND=noninteractive
 
